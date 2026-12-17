@@ -9,6 +9,8 @@ from smbus2 import SMBus
 
 DEVICE_ADDR = 0x3c
 SYS_CTL = 0x04
+SYSCTL_CODE_DFU = 0x0D
+DFU_KEY = [ord('D'), ord('F'), ord('U')]   # the firmware ignores 0x0D without this key in payload bytes 0..2
 
 def is_hex(s):
     try:
@@ -27,8 +29,7 @@ with SMBus(1) as bus:
        print('SYSCTL_CODE_HIBERNATE 0x05')
        print('SYSCTL_CODE_PRINT_PARAMETERS 0x06')
        print('SYSCTL_CODE_PRINT_STATUS 0x07')
-       print('SYSCTL_CODE_RECORD_PID 0x08')
-       print('SYSCTL_CODE_PRINT_KPID 0x09')
+       print('SYSCTL_CODE_DFU 0x0D')
        print('SYSCTL_CODE_DIR_LEFT_FWD 0x30')
        print('SYSCTL_CODE_DIR_LEFT_REV 0x31')
        print('SYSCTL_CODE_DIR_RIGHT_FWD 0x32')
@@ -43,8 +44,8 @@ with SMBus(1) as bus:
        print('SYSCTL_CODE_AUX_OFF 0x51')
        print('SYSCTL_CODE_FACTORY_DEFAULTS 0x99')
        print('SYSCTL_CODE_PRINT_RTC 0xAA')
-       print('SYSCTL_CODE_ADC_START 0xE0')
-       print('SYSCTL_CODE_ADC_STOP 0xE1')
+       print('SYSCTL_CODE_ADC_START 0xE0 (MOTORSCOPE build)')
+       print('SYSCTL_CODE_ADC_STOP 0xE1 (MOTORSCOPE build)')
        exit(0)
 
    if not sys.argv[1].startswith('0x') and is_hex(sys.argv[1]):
@@ -58,7 +59,8 @@ with SMBus(1) as bus:
 
    try:
       # 0x04 is sys_ctl address
-      bus.write_i2c_block_data(DEVICE_ADDR, SYS_CTL, [0, 0, 0, command])
+      key = DFU_KEY if command == SYSCTL_CODE_DFU else [0, 0, 0]
+      bus.write_i2c_block_data(DEVICE_ADDR, SYS_CTL, key + [command])
    except IOError as e:
       print('IOError: %s' % e)
 
