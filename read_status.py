@@ -143,6 +143,12 @@ with SMBus(1) as bus:
     if system_status & 0x01:
         _system_status += 'EEPROM_WRITE_I2C_ERROR | '
 
+    if system_status & 0x20:
+        _system_status += 'BAT_CUTOFF_POWERING_OFF | '
+    if system_status & 0x10:
+        _system_status += 'WATCHDOG_RESET | '
+    if system_status & 0x08:
+        _system_status += 'LAST_OFF_BAT_CUTOFF | '
     if system_status & 0x02:
         _system_status += 'INITIAL_UPDATE_ERROR | '
 
