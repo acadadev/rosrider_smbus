@@ -25,15 +25,10 @@ PARAMS_DESC = [
     'PWM_FRQ 1',
     'MAX_IDLE_SECONDS 2',
     'UPPER_LIMIT 3',
-    'INNER_UPPER_LIMIT 4',
+    'INNER_LIMIT 4',
     'ENCODER_PPR 5',
-    'INA218_CAL 6',
-    'ADC_SPEED 7',
-    'SYNC_KP 8',
-    'SYNC_KI 9',
-    'SYNC_LIMIT 10',
-    'DT_I2C 11',
-    'DT_THRESHOLD 12'
+    'INA219_CAL 6',
+    'ADC_SPEED 7'
 ]
 
 def print_usage():

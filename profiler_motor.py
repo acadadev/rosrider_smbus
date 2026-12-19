@@ -69,7 +69,7 @@ EEPROM_WRITE_BOOL = 0x0E
 SYSCTL_COMMAND = 0x04
 SYSCTL_CODE_RESET = 0x01
 PARAM_DRIVE_MODE = 3                    # uint8
-PARAM_CASCADED = 2                      # bool
+PARAM_CASCADED = 1                      # bool (index 1 since firmware version 0x02)
 MODE_PWM = 1
 
 CS_SCALE = 6.6 / 32767.0                # status cs to amps

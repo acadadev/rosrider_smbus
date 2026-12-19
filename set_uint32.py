@@ -21,7 +21,7 @@ UPDATE_REBOOT = 0x80
 EEPROM_WRITE_UINT32 = 0x0C
 
 PARAMS_DESC = [
-    'PARAM_RTC_TRIM 0'
+    'RTC_TRIM 0'
 ]
 
 def print_usage():
