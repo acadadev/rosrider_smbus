@@ -149,6 +149,8 @@ with SMBus(1) as bus:
         _system_status += 'WATCHDOG_RESET | '
     if system_status & 0x08:
         _system_status += 'LAST_OFF_BAT_CUTOFF | '
+    if system_status & 0x04:
+        _system_status += 'INA219_FAULT (motors off until a board reset) | '
     if system_status & 0x02:
         _system_status += 'INITIAL_UPDATE_ERROR | '
 
