@@ -20,7 +20,6 @@ with SMBus(1) as bus:
         sub = t - posix_time
         if sub < 0.0000005: break
 
-    posix_time = 0
     data_array = bytearray(struct.pack("i", posix_time))
 
     '''

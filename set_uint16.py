@@ -8,6 +8,8 @@ import struct
 import sys
 import crc8
 
+from param_write import write_param
+
 DEVICE_ADDR = 0x3C
 
 UPDATE_SUCCESS = 0x00
@@ -58,8 +60,7 @@ def main():
 
         try:
             with SMBus(1) as bus:
-                bus.write_i2c_block_data(DEVICE_ADDR, EEPROM_WRITE_UINT16, list(packet))
-                result = bus.read_i2c_block_data(DEVICE_ADDR, 0xB0, 4)
+                result = write_param(bus, DEVICE_ADDR, EEPROM_WRITE_UINT16, list(packet))
                 if result[0] == EEPROM_WRITE_UINT16:
                     if calculated_checksum == result[2]:
                         write_result = result[3]

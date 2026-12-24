@@ -138,13 +138,13 @@ with SMBus(1) as bus:
         _system_status += 'EEPROM_INIT_ERROR | '
 
     if system_status & 0x40:
-        _system_status += 'REBOOT_REQUIRED | '
+        _system_status += 'RESTART_REQUIRED | '
 
     if system_status & 0x01:
-        _system_status += 'EEPROM_WRITE_I2C_ERROR | '
+        _system_status += 'EEPROM_WRITE_ERROR | '
 
     if system_status & 0x20:
-        _system_status += 'BAT_CUTOFF_POWERING_OFF | '
+        _system_status += 'BAT_CUTOFF | '
     if system_status & 0x10:
         _system_status += 'WATCHDOG_RESET | '
     if system_status & 0x08:
