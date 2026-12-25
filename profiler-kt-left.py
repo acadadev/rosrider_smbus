@@ -94,7 +94,7 @@ def read_status_packet(bus):
     cs_left_amps = cs_left_raw * CURRENT_CONVERSION_UNSCALER
     
     rpm_left_raw = status[20] << 8 | status[21]
-    enc_dir_left = (status[24] & 0x0F) - 1
+    enc_dir_left = (status[24] & 0x03) - 1
     rpm_left_signed = rpm_left_raw * ROUNDS_PER_MINUTE_FACTOR * enc_dir_left
     
     pwm_left_read = unsignedToSigned(status[16] << 8 | status[17], 2)

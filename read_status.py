@@ -61,8 +61,8 @@ with SMBus(1) as bus:
     print('rpm: {}, {}'.format(rpm_left * ROUNDS_PER_MINUTE, rpm_right * ROUNDS_PER_MINUTE))
 
     # encoder dir values
-    enc_dir_left = (status[24] & 0x0F) - 1
-    enc_dir_right = ((status[24] & 0xF0) >> 4) - 1
+    enc_dir_left = (status[24] & 0x03) - 1
+    enc_dir_right = ((status[24] & 0x30) >> 4) - 1
     print('enc dir: {}, {}'.format(enc_dir_left, enc_dir_right))
 
     # print the statuses
@@ -159,6 +159,9 @@ with SMBus(1) as bus:
         print('SYSTEM_STATUS:', _system_status[0:_system_status_len - 3])
     else:
         print('SYSTEM_STATUS: OK')
+
+    # byte 24 bit 3, firmware from 2026-12-25: needed for DFU, and the board does not go to sleep meanwhile
+    print('USB cable: %s' % ('plugged in' if status[24] & 0x08 else 'no'))
 
     print('packet seq: %s' % status[28])
 

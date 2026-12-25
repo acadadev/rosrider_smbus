@@ -114,8 +114,8 @@ def read_status(bus, rpm_factor):
     s = bus.read_i2c_block_data(DEVICE_ADDR, STATUS_REGISTER, 32)
     if crc(s[0:29]) != s[31]:
         return None
-    enc_dir_l = (s[24] & 0x0F) - 1
-    enc_dir_r = ((s[24] & 0xF0) >> 4) - 1
+    enc_dir_l = (s[24] & 0x03) - 1
+    enc_dir_r = ((s[24] & 0x30) >> 4) - 1
     return {
         'bus_i': (s[8] << 8 | s[9]) / BUS_CURRENT_DIVIDER,
         'bus_v': (s[10] << 8 | s[11]) / BUS_VOLTAGE_DIVIDER,
